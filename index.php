@@ -74,7 +74,7 @@ $todos = $stmt->get_result();
 
 <h2>Xin Chào <?= htmlspecialchars($username) ?> </h2>
 <a href="login.php">Đăng xuất</a>
-
+<a href="index_note.php">Note</a>
 <h3>Thêm công việc</h3>
 <form action="" method="post">
     <input type="text" name="title" placeholder="Nhập công việc..." required>
