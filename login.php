@@ -38,16 +38,12 @@ if(isset($_POST['login'])){
     <div class="container">
         <div class="login-card">
             <div class="header">
-                <div class="logo">💰</div>
-                <h1>Quản Lý Chi Tiêu</h1>
-                <p>Quản lý tài chính của bạn một cách thông minh</p>
+                <div class="logo">❤️</div>
+                <h1>Quản lý cuộc sống </h1>
+                <p>Quản lý cuộc sống của bạn một cách thông minh</p>
             </div>
 
             <form method="POST" action="">
-                <!-- Display error message nếu đăng nhập thất bại -->
-                <?php if(isset($error)): ?>
-                <div class="error-message show"><?php echo $error; ?></div>
-                <?php endif; ?>
 
                 <div class="form-group">
                     <label for="username">Tên đăng nhập</label>
@@ -58,11 +54,6 @@ if(isset($_POST['login'])){
                     <label for="password">Mật khẩu</label>
                     <input type="password" id="password" name="password" placeholder="Nhập mật khẩu" required>
                 </div>
-
-                <div class="remember-forgot">
-                    <a href="forgot-password.php">Quên mật khẩu?</a>
-                </div>
-
                 <button type="submit" name="login" class="login-btn">Đăng Nhập</button>
 
                 <div class="divider">
