@@ -316,9 +316,19 @@ while ($row = $chartResult->fetch_assoc()) {
 
             <!-- Chart -->
             <div class="bg-white border border-gray-100 rounded-2xl p-6 shadow-[0_2px_8px_rgba(0,0,0,0.04)]">
-                <h2 class="text-lg font-semibold text-gray-900 mb-4">Thu chi theo tháng</h2>
-                <div class="w-full" style="height: 260px;">
+                <h2 class="text-lg font-semibold text-gray-900 mb-4">Tỷ lệ thu chi tháng</h2>
+                <div class="w-full" style="height: 220px;">
                     <canvas id="financeChart"></canvas>
+                </div>
+                <div class="mt-4 flex items-center justify-center gap-4 text-xs">
+                    <div class="flex items-center gap-1.5">
+                        <span class="w-2.5 h-2.5 rounded-full bg-gray-900"></span>
+                        <span class="text-gray-600">Thu <?= number_format($monthIncome,0,',','.') ?> đ</span>
+                    </div>
+                    <div class="flex items-center gap-1.5">
+                        <span class="w-2.5 h-2.5 rounded-full bg-gray-300"></span>
+                        <span class="text-gray-600">Chi <?= number_format($monthExpense,0,',','.') ?> đ</span>
+                    </div>
                 </div>
             </div>
         </div>
@@ -419,50 +429,34 @@ while ($row = $chartResult->fetch_assoc()) {
     </main>
 
 <script>
-const labels = <?= json_encode($all_months) ?>;
-const incomeData = labels.map(m => <?= json_encode($monthly_income) ?>[m] || 0);
-const expenseData = labels.map(m => <?= json_encode($monthly_expense) ?>[m] || 0);
 const ctx = document.getElementById('financeChart').getContext('2d');
 new Chart(ctx, {
-    type: 'bar',
+    type: 'doughnut',
     data: {
-        labels: labels,
-        datasets: [
-            {
-                label: 'Thu',
-                data: incomeData,
-                backgroundColor: 'rgba(31, 41, 55, 0.8)',
-                borderColor: 'rgba(31, 41, 55, 1)',
-                borderWidth: 1,
-                borderRadius: 6
-            },
-            {
-                label: 'Chi',
-                data: expenseData,
-                backgroundColor: 'rgba(156, 163, 175, 0.5)',
-                borderColor: 'rgba(156, 163, 175, 1)',
-                borderWidth: 1,
-                borderRadius: 6
-            }
-        ]
+        labels: ['Thu nhập', 'Chi tiêu'],
+        datasets: [{
+            data: [<?= json_encode($monthIncome) ?>, <?= json_encode($monthExpense) ?>],
+            backgroundColor: ['rgba(31, 41, 55, 0.9)', 'rgba(209, 213, 219, 0.6)'],
+            borderColor: ['rgba(31, 41, 55, 1)', 'rgba(209, 213, 219, 1)'],
+            borderWidth: 1,
+            hoverOffset: 4
+        }]
     },
     options: {
         responsive: true,
         maintainAspectRatio: false,
-        scales: {
-            y: {
-                beginAtZero: true,
-                grid: { color: 'rgba(0,0,0,0.04)' },
-                ticks: { callback: function(value) { return value.toLocaleString() + ' đ'; } }
-            },
-            x: {
-                grid: { display: false }
-            }
-        },
+        cutout: '68%',
         plugins: {
-            legend: {
-                position: 'top',
-                labels: { usePointStyle: true, boxWidth: 8 }
+            legend: { display: false },
+            tooltip: {
+                callbacks: {
+                    label: function(context) {
+                        const val = Number(context.raw).toLocaleString() + ' đ';
+                        const total = context.dataset.data.reduce((a,b)=>a+b,0);
+                        const pct = total > 0 ? Math.round((context.raw/total)*100) : 0;
+                        return context.label + ': ' + val + ' (' + pct + '%)';
+                    }
+                }
             }
         }
     }
