@@ -12,7 +12,7 @@ if(isset($_POST['register'])){
         $error = "Tên đăng nhập đã tồn tại";
     }
     else{
-        $insert_sql="INSERT INTO user(username,password,pin) VALUES (?,?,'0000')";
+        $insert_sql="INSERT INTO user(username,password,pin,role) VALUES (?,?,'0000','client')";
         $insert_stmt=$conn->prepare($insert_sql);
         $insert_stmt->bind_param("ss",$username,$password);
         if($insert_stmt->execute()){

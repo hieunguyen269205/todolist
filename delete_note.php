@@ -1,10 +1,7 @@
 <?php
 session_start();
 include('conn.php');
-if(!isset($_SESSION['user_id'])){
-    header("Location: login.php");
-    exit;
-}
+include("check_client.php");
 $id = isset($_GET['id']) ? intval($_GET['id']) : 0;
 $user_id = $_SESSION['user_id'];
 $sql="DELETE FROM note WHERE id=? AND user_id=?";

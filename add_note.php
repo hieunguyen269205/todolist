@@ -1,11 +1,7 @@
 <?php
 session_start();
 include('conn.php');
-
-if(!isset($_SESSION['user_id'])){
-    header("Location: login.php");
-    exit;
-}
+include("check_client.php");
 
 $user_id = $_SESSION['user_id'];
 $username = $_SESSION['username'];

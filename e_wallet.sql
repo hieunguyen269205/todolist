@@ -17,15 +17,16 @@ CREATE TABLE `user` (
   `user_code` varchar(50),
   `pin` varchar(50) DEFAULT '0000',
   `balance` decimal(15,2) DEFAULT 0.00,
+  `role` enum('admin','client') DEFAULT 'client',
   PRIMARY KEY (`id`),
   UNIQUE KEY `user_code` (`user_code`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
-INSERT INTO `user` (`id`, `username`, `password`, `user_code`, `pin`, `balance`) VALUES
-(1, 'user1', '12345678', 'EW000001', '1234', 5000000.00),
-(2, 'user2', '12345678', 'EW000002', '0000', 3000000.00),
-(3, 'user3', '12345678', 'EW000003', '0000', 2000000.00),
-(4, 'admin', '12345678', 'EW000004', '0000', 10000000.00);
+INSERT INTO `user` (`id`, `username`, `password`, `user_code`, `pin`, `balance`, `role`) VALUES
+(1, 'user1', '12345678', 'EW000001', '1234', 5000000.00, 'client'),
+(2, 'user2', '12345678', 'EW000002', '0000', 3000000.00, 'client'),
+(3, 'user3', '12345678', 'EW000003', '0000', 2000000.00, 'client'),
+(4, 'admin', '12345678', 'EW000004', '0000', 10000000.00, 'admin');
 
 -- --------------------------------------------------------
 
